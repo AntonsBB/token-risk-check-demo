@@ -1,0 +1,93 @@
+schema_version = 3
+
+[providers.models.ollama.local]
+model = "qwen3:4b"
+uri = "http://127.0.0.1:11434"
+num_ctx = 8192
+temperature_override = 0.0
+
+[agents.risk-demo]
+enabled = true
+model_provider = "ollama.local"
+risk_profile = "supervised"
+runtime_profile = "local_small"
+channels = ["telegram.risk_demo"]
+cron_jobs = []
+delegate_same_risk_profile = false
+delegates = []
+knowledge_bundles = []
+mcp_bundles = []
+skill_bundles = []
+
+[agents.risk-demo.memory]
+backend = "sqlite"
+
+[agents.risk-demo.workspace]
+read_memory_from = []
+unrestricted_filesystem = false
+
+[agents.risk-demo.workspace.access]
+
+[[plugins.entries]]
+name = "token-risk-check"
+
+[plugins.entries.config]
+rpc_url = "https://api.mainnet-beta.solana.com"
+require_market_data = "true"
+require_lp_status = "true"
+
+[plugins]
+enabled = true
+auto_discover = true
+plugins_dir = "/absolute/path/to/plugins"
+
+[plugins.security]
+signature_mode = "permissive"
+
+[risk_profiles.supervised]
+level = "supervised"
+workspace_only = true
+require_approval_for_medium_risk = true
+block_high_risk_commands = true
+allowed_tools = ["token-risk-check"]
+auto_approve = ["token-risk-check"]
+allowed_commands = []
+allowed_roots = []
+always_ask = []
+excluded_tools = []
+forbidden_paths = ["~/.ssh", "~/.gnupg", "~/.aws", "~/.config"]
+shell_env_passthrough = []
+
+[runtime_profiles.local_small]
+agentic = true
+compact_context = true
+strict_tool_parsing = true
+max_tool_iterations = 4
+max_actions_per_hour = 10
+max_cost_per_day_cents = 0
+shell_timeout_secs = 30
+max_delegation_depth = 0
+delegation_timeout_secs = 30
+agentic_timeout_secs = 120
+max_history_messages = 12
+max_context_tokens = 8192
+tool_call_dedup_exempt = []
+tool_filter_groups = []
+
+[channels.telegram.risk_demo]
+enabled = true
+api_base_url = "https://api.telegram.org"
+# Add the bot token through ZeroClaw's masked secret flow. Do not place it here.
+bot_token = "<ZEROCLAW_SECRET_REFERENCE>"
+mention_only = false
+stream_mode = "off"
+excluded_tools = []
+
+[peer_groups.telegram_risk_demo]
+channel = "telegram.risk_demo"
+# Replace this placeholder locally. Never publish a personal Telegram ID.
+external_peers = ["<AUTHORIZED_TELEGRAM_USER_ID>"]
+agents = []
+ignore = []
+output_modality = "mirror"
+admin_for_agent_scope = false
