@@ -46,7 +46,7 @@ release has 18 passing host tests.
   https://github.com/AntonsBB/zeroclaw-plugins/tree/codex/token-risk-check/plugins/token-risk-check
 - Threat model:
   https://github.com/AntonsBB/token-risk-check-demo/blob/main/THREAT_MODEL.md
-- Technical review:
+- Archived technical-review context:
   https://github.com/zeroclaw-labs/zeroclaw-plugins/pull/93
 - Video: `<ADD FINAL CONTINUOUS VIDEO URL>`
 

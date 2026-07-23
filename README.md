@@ -110,8 +110,10 @@ cargo build --locked --target wasm32-wasip2 --release
 - Use-case package: this repository
 - Plugin source:
   <https://github.com/AntonsBB/zeroclaw-plugins/tree/codex/token-risk-check/plugins/token-risk-check>
-- Technical review PR:
-  <https://github.com/zeroclaw-labs/zeroclaw-plugins/pull/93>
+- Archived technical-review context:
+  <https://github.com/zeroclaw-labs/zeroclaw-plugins/pull/93> (closed without
+  deleting the code so the showcase follows the sponsor's instruction to defer
+  registry PRs until maintainers invite an implementation after judging)
 - Threat model: [`THREAT_MODEL.md`](THREAT_MODEL.md)
 - Reproduction config: [`config.example.toml`](config.example.toml)
 - Discord showcase draft: [`SHOWCASE_DRAFT.md`](SHOWCASE_DRAFT.md)
